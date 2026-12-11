@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="MiniCraft iOS">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 100 100'%3E%3Crect width='100' height='35' fill='%234caf50'/%3E%3Crect y='35' width='100' height='65' fill='%23795548'/%3E%3C/svg%3E">
+<title>MiniCraft iOS</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+  html, body { position: fixed; inset: 0; overflow: hidden; background: #6eb5ff; font-family: -apple-system, BlinkMacSystemFont, sans-serif; touch-action: none; }
+  #crosshair { position: fixed; top: 50%; left: 50%; width: 16px; height: 16px; transform: translate(-50%, -50%); pointer-events: none; z-index: 5; }
+  #crosshair::before, #crosshair::after { content: ''; position: absolute; background: #fff; box-shadow: 0 0 2px #000; }
+  #crosshair::before { top: 7px; left: 0; width: 16px; height: 2px; }
+  #crosshair::after { top: 0; left: 7px; width: 2px; height: 16px; }
+  #hud { position: fixed; top: max(14px, env(safe-area-inset-top)); left: 14px; right: 14px; display: flex; justify-content: space-between; z-index: 6; pointer-events: none; }
+  .pill { background: rgba(0,0,0,0.5); color: #fff; padding: 6px 12px; border-radius: 14px; font-size: 12px; font-weight: 600; }
+  #hotbar { position: fixed; bottom: max(16px, env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); display: flex; gap: 6px; background: rgba(0,0,0,0.72); padding: 6px; border-radius: 12px; z-index: 10; }
+  .slot { width: 42px; height: 42px; border-radius: 8px; border: 2px solid rgba(255,255,255,0.28); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .slot.active { border-color: #ffd700; transform: scale(1.1); }
+  .slot-preview { width: 20px; height: 20px; border-radius: 3px; }
+  .slot-label { font-size: 9px; color: #fff; margin-top: 2px; }
+  #joy-zone { position: fixed; bottom: calc(78px + env(safe-area-inset-bottom)); left: 20px; width: 105px; height: 105px; border-radius: 50%; background: rgba(255,255,255,0.2); border: 2px solid rgba(255,255,255,0.4); z-index: 10; }
+  #joy-stick { position: absolute; top: 32px; left: 32px; width: 38px; height: 38px; border-radius: 50%; background: rgba(255,255,255,0.8); }
+  #btns { position: fixed; bottom: calc(78px + env(safe-area-inset-bottom)); right: 20px; display: flex; flex-direction: column; gap: 10px; z-index: 10; }
+  .row { display: flex; gap: 10px; }
+  .btn { width: 54px; height: 54px; border-radius: 50%; background: rgba(0,0,0,0.55); border: 2px solid rgba(255,255,255,0.55); color: #fff; font-size: 10px; font-weight: bold; display: flex; align-items: center; justify-content: center; }
+</style>
+</head>
+<body>
+<div id="hud"><div class="pill">MiniCraft iOS</div><div class="pill" id="coords">XYZ: 0, 0, 0</div></div>
+<div id="crosshair"></div>
+<div id="joy-zone"><div id="joy-stick"></div></div>
+<div id="btns">
+  <div class="row"><div class="btn" id="btn-break">ROMPER</div><div class="btn" id="btn-place">PONER</div></div>
+  <div class="row" style="justify-content:flex-end;"><div class="btn" id="btn-jump">SALTAR</div></div>
+</div>
+<div id="hotbar"></div>
+<script src="https://jsdelivr.net"></script>
+<script src="world.js"></script>
+<script src="player.js"></script>
+</body>
+</html>
